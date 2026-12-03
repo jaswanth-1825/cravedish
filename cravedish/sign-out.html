@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign Out — CraveDish</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="auth-page"><section class="auth-card"><a class="auth-brand" href="index.html">Crave<span>Dish</span></a><h1>Signing you out</h1><p class="auth-sub" id="signOutStatus">Please wait while we securely end your session.</p><a class="auth-submit" id="backHome" href="index.html" style="display:block;text-align:center;text-decoration:none">Back to Home</a></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script>
+document.addEventListener("DOMContentLoaded",async()=>{
+ const status=document.getElementById("signOutStatus");
+ const key=window.CRAVEDISH_SUPABASE_ANON_KEY;
+ if(!key||key.includes("PASTE_YOUR")){status.textContent="Supabase is not configured yet. Add your publishable/anon key, then use Sign Out again.";return;}
+ const client=window.supabase.createClient(window.CRAVEDISH_SUPABASE_URL,key);
+ const {error}=await client.auth.signOut();
+ status.textContent=error?("Could not sign out: "+error.message):"You have been signed out successfully.";
+});
+</script></body></html>
